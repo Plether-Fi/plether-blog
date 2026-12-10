@@ -1,0 +1,83 @@
+---
+title: Plether is live on Arbitrum One
+draft: false
+publishDate: 2026-12-10
+author: plether
+category: Product
+featured: false
+bannerImage: /images/posts/plether-is-live-on-arbitrum-one-1/bannerImage.png
+excerpt: >-
+  Plether is live on Arbitrum One: a perp DEX on the dollar index, margined and
+  settled in USDG.
+sample: false
+---
+Plether is live on Arbitrum One: a perp DEX on the dollar index, margined and settled in USDG.
+
+Hedge your dollar exposure, go long if you think the dollar is strengthening, or short if you think it's weakening.
+
+It's a building block for FX onchain, starting with the dollar.
+
+## **Why the dollar**
+
+Every stablecoin holder is long the dollar, whether they chose it or not. Around $300bn of USD stablecoins sits onchain, and roughly three quarters of stablecoin payment volume starts outside North America. That's a lot of dollar exposure with no clean way to trade or hedge it.
+
+![](/images/body/plether-is-live-on-arbitrum-one-1/300B%2075%20percent%20diagrams%20Plether.png)
+
+Global FX turns over $9.6tn a day, with the dollar on one side of 89% of trades ([BIS, 2025](https://www.bis.org/press/p250930.htm)). Onchain FX does under $1bn. Plether gives the dollar itself one market.
+
+![](/images/body/plether-is-live-on-arbitrum-one-1/TAM%20Plether.png)
+
+## **Built on Arbitrum, integrated with Global Dollar, Pyth, and Privy**
+
+- **Arbitrum One** is where Plether lives.
+- **Pyth** is integrated for the FX price feeds behind the index and every settlement.
+- **Privy** is integrated for onboarding. Sign in with a wallet you already have, or with an email and Privy creates one for you.
+- **Global Dollar (USDG)** is the asset you deposit, trade with and settle in.
+
+## **How Plether is built**
+
+Plether's dollar index is a composite of six currencies (EUR, JPY, GBP, CAD, SEK, CHF) with DXY-inspired weights, recomputed onchain into one basket. It's an index you can trade directly, rather than a derivative that tracks one.\
+\
+The index tracks global FX, a $9.6tn-a-day market. No whale can move it, and there's no supply for insiders to dump. Trading on Plether doesn't move the price either as it comes from Pyth's FX feeds.
+
+Plether has no order book. A liquidity pool takes the other side of every position, priced by an oracle fed by Pyth's FX markets. Four design choices follow from that:
+
+- **Fully collateralised.** The index settles inside a 0.00 to 2.00 range, so every position's maximum payout is fixed the moment it opens and backed one to one. You know the worst case before you trade, and so does the pool.
+- **No ADL.** A trade the pool can't cover in the worst case is rejected. Winners are never closed early to fill someone else's hole.
+- **MEV-resistant execution.** Your order commits before the price exists: binding, non-cancellable, global FIFO, settled on the first eligible Pyth observation within 15 seconds. Nothing can trade ahead of it.
+- **Immutable contracts.** Nobody can change the code deployed today, including us.
+
+## **Vaults are open**
+
+Vaults are open for LPs from today. One pool backs every trade, and you fund it in USDG through two vaults.
+
+Senior targets an 8% coupon, paid out of Junior's capital, and loses last.
+
+Junior takes losses first and keeps everything the pool earns on top: trader losses, carry, liquidation fees, price-impact fees and off-hours spreads.
+
+The pool is the other side of every trade, so it loses when traders win. Both vaults have distinct risks, and returns are not guaranteed. Please read the docs before you deposit.
+
+![](/images/body/plether-is-live-on-arbitrum-one-1/Plether%20Structure%20Diagram.png)
+
+## **Security**
+
+The contracts went through five rounds of review before mainnet.
+
+1. A pre-audit by SC Audit Studio, with human auditors.
+1. An AI audit by Testmachine. [Read the security report.](https://github.com/Plether-Fi/plether-core/blob/master/audits/scan-plether-fi-plether-core-d4541b49.md)
+1. An AI audit by Cecuro. [Read the security report.](https://github.com/Plether-Fi/plether-core/blob/master/audits/plether-ai-audit-report-2026-10-26.pdf)
+1. An audit competition on Immunefi, 2 to 16 November 2026, with an $80k reward pool. [Read the security report.](https://github.com/Plether-Fi/plether-core/blob/master/audits/plether-immunefi-audit-competition-report-2026-11-16.pdf)
+1. A remediation review by Immunefi, confirming all reported bugs were fixed.
+1. An independent risk assessment by Credora.
+
+All findings from the audits have been resolved, and the remaining low-severity items were reviewed and acknowledged. The reports are in the docs. No audit makes a protocol risk-free, so read them before you deposit.\
+\
+**No token, no VCs**
+
+Plether has no points system and no token planned. We believe tokens distract from reaching product-market fit, extract value from users and make it hard to tell real usage from farming.
+
+There are no VCs either. We're bootstrapped. Nobody on the cap table is pushing for a token to get an exit.\
+
+**Trading is open at[ plether.com](https://plether.com), and so are the vaults. [Read the docs](https://docs.plether.com/), or [come and ask questions in Discord](https://plether.com/discord).**\
+
+*Perpetual contracts are leveraged products. You can lose your full margin. Nothing here is financial advice.*
