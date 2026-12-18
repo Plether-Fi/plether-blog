@@ -1,0 +1,41 @@
+---
+title: 'Plether x Arbitrum: why onchain FX needs a chain with no kill switch'
+draft: false
+publishDate: 2026-12-18
+author: plether
+category: Product
+featured: false
+bannerImage: /images/posts/plether-arbitrum/bannerImage.png
+bannerAlt: Plether x Arbitrum
+excerpt: Plether choses to build on Arbitrum.
+sample: false
+---
+Plether is a market for the dollar. Traders use it to take a view on the dollar against a basket of six major currencies. Hedgers use it to manage an exposure they already carry, because holding USD stablecoins is a position whether you chose it or not.
+
+A permissionless market like that can't live on a chain one company controls. If the team behind the chain can halt it, change the rules, or decide which markets live and die, your position is only as safe as their goodwill. That was the first thing we ruled out. Here is why we landed on Arbitrum.
+
+## **No one can halt it**
+
+On Arbitrum, that kind of control doesn't exist. Validation is permissionless. The ArbitrumDAO governs through onchain votes with a timelock. And everything settles on Ethereum.
+
+According to [L2BEAT](https://l2beat.com/layer2s/summary), Arbitrum is a Stage 1 rollup with a concrete path to Stage 2. A Security Council can still step in for bugs, and we'd rather build on a chain that says so plainly than on one that claims full decentralisation and runs on a handful of servers.
+
+## **Built for the same thing**
+
+The second reason is about what we're each building. A lot of chains now are built for one thing: trading. The Arbitrum Platform is built for finance in general. Aave, Morpho, Pendle, GMX, Ostium and Franklin Templeton all run on the same chain with the same settlement guarantees, covering lending, derivatives, payments and tokenised treasuries.
+
+Plether is the same idea one level up. Every other perp DEX is built for traders. Plether is primarily built for hedgers: people and institutions who hold dollars and need to manage that exposure. That's why the design is solvency first. Every position has a bounded payout, checked against the pool's backing before the protocol accepts it. There is no auto-deleveraging, so a profitable position is never cut to cover someone else's loss. Orders fill at the oracle price published after you commit, which no trader or keeper gets to choose. Because Plether has a fixed carry cost instead of variable funding rate, you can work out your costs before you trade.
+
+We want to be a building block for all of FX onchain. That belongs on a chain that is a building block for all of finance.
+
+## **It just works**
+
+The practical reason is less exciting, but it matters. Arbitrum One went live in August 2021. It has run for five years through every kind of market, including the one that broke a lot of other things in 2022, and there is more than ten billion dollars secured on it right now. The oracle and keeper infrastructure Plether depends on, Pyth included, has been in production there for years.
+
+And the dollar is already here. Arbitrum holds close to four billion dollars in stablecoins, and as of October 2026, USDG, the Global Dollar, is issued natively on Arbitrum One. That's the dollar Plether will use.
+
+That's why we chose Arbitrum.
+
+## **About Arbitrum**
+
+Arbitrum is the finance-native blockchain platform providing infrastructure for applications, tokenization, and dedicated blockchain environments. Arbitrum hosts one of the largest financial ecosystems on Ethereum, with deep liquidity and predictable execution at scale. It powers the programmable economy,&nbsp; where markets, transactions, and business processes run automatically in software. For businesses launching dedicated environments, Arbitrum provides configurable execution, fee models, compliance, and governance, so organizations can define how their systems operate while remaining connected to shared liquidity and a global settlement layer.
